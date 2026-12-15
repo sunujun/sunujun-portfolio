@@ -1,6 +1,6 @@
 export const beats = [
-  { at: 0, phase: 'web' },
-  { at: 1450, phase: 'mobile' },
+  { at: 0, phase: 'mobile' },
+  { at: 1450, phase: 'release' },
   { at: 3000, phase: 'reveal' },
   { at: 3930, phase: 'done' },
 ] as const

@@ -100,17 +100,17 @@ export function Opening({ finish }: { finish: () => void }) {
           <div className="opening-line">
             <div className="opening-reel">
               <span>
-                <em>React</em>로
+                <em>React Native</em>로
               </span>
               <span>
-                <em>React Native</em>로
+                <em>설계</em>부터
               </span>
             </div>
           </div>
           <div className="opening-line">
             <div className="opening-reel">
-              <span>웹을 만들고,</span>
               <span>앱을 만듭니다.</span>
+              <span>출시와 운영까지.</span>
             </div>
           </div>
         </div>

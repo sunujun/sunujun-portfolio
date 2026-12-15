@@ -3,12 +3,12 @@ import { renderToString } from 'react-dom/server'
 import { App } from './App'
 import { beats, cornerTravel, skipsOpening } from './openingMotion'
 
-it('introduces web before mobile and releases the portfolio within four seconds', () => {
-  expect(beats.map((step) => step.phase)).toEqual(['web', 'mobile', 'reveal', 'done'])
-  const [web, mobile, reveal, done] = beats.map((step) => step.at)
-  expect(web).toBe(0)
-  expect(mobile - web).toBeGreaterThanOrEqual(1200)
-  expect(reveal - mobile).toBeGreaterThanOrEqual(1250)
+it('shows app development first and finishes the intro within four seconds', () => {
+  expect(beats.map((step) => step.phase)).toEqual(['mobile', 'release', 'reveal', 'done'])
+  const [mobile, release, reveal, done] = beats.map((step) => step.at)
+  expect(mobile).toBe(0)
+  expect(release - mobile).toBeGreaterThanOrEqual(1200)
+  expect(reveal - release).toBeGreaterThanOrEqual(1250)
   expect(done - reveal).toBeGreaterThanOrEqual(750)
   expect(done).toBeLessThanOrEqual(4000)
 })
@@ -35,7 +35,7 @@ it('keeps jump links, keyboard navigation and dismissal immediately available', 
   const html = renderToString(<App />)
   expect(html).toContain('인트로 건너뛰기')
   expect(html).toContain('인트로 다시 보기')
-  expect(html).toContain('웹을 만들고,')
+  expect(html).toContain('출시와 운영까지.')
   expect(html).toContain('앱을 만듭니다.')
   expect(html.match(/<h1\b/g)).toHaveLength(1)
   expect(html).toContain('href="#web"')

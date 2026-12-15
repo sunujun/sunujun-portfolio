@@ -142,7 +142,7 @@
     color: var(--lime);
     letter-spacing: -0.048em;
   }
-  [data-opening='mobile'] .opening-reel,
+  [data-opening='release'] .opening-reel,
   [data-opening='reveal'] .opening-reel {
     transform: translateY(-50%);
   }

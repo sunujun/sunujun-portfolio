@@ -1,16 +1,26 @@
-# 오성준 · 웹·모바일 프론트엔드 개발자 포트폴리오
+# 오성준 · 모바일 앱 개발자 포트폴리오
 
-[공개 웹사이트](https://sunujun-portfolio.vercel.app/) · [공개 이력서 PDF](https://sunujun-portfolio.vercel.app/seongjun-oh-resume.pdf) · [웹 프로젝트](https://sunujun-portfolio.vercel.app/#web) · [시간표 데모](https://sunujun-portfolio.vercel.app/#project-conference) · [모바일 프로젝트 예시](https://sunujun-portfolio.vercel.app/#project-works)
+[포트폴리오](https://sunujun-portfolio.vercel.app/) · [이력서 PDF](https://sunujun-portfolio.vercel.app/seongjun-oh-resume.pdf) · [경력](https://sunujun-portfolio.vercel.app/#experience) · [앱 개발 실무](https://sunujun-portfolio.vercel.app/#projects) · [웹 프로젝트](https://sunujun-portfolio.vercel.app/#web)
 
-React와 TypeScript로 만든 개인 포트폴리오입니다. 회사별 경력에서 관련 프로젝트로 바로 이동할 수 있고, 웹 프로젝트 세 가지의 구현 과정과 결과를 확인할 수 있습니다.
+React Native로 iOS와 Android 앱을 만들고, Swift와 Kotlin으로 네이티브 모듈을 개발합니다. 4년 2개월 동안 앱 설계부터 스토어 출시와 운영까지 맡았습니다.
+
+![모바일 앱 개발자 소개 화면과 타이포그래피 인트로](docs/screenshots/intro.gif)
+
+## 앱 개발 실무
+
+- [DoubleUWorks](https://sunujun-portfolio.vercel.app/#project-works)에서 말풍선마다 구독하는 상태를 나눠 채팅 렌더링 시간을 20ms에서 8ms로 줄였습니다.
+- [자동 근태 관리 앱](https://sunujun-portfolio.vercel.app/#project-beacon)에서 지오펜싱과 BLE 비콘으로 사무실 출입을 판별했습니다. 약 20명의 1년간 출퇴근 기록을 대조한 결과 누락과 오탐은 0건이었습니다.
+- [헤임달](https://sunujun-portfolio.vercel.app/#project-haimdall)에서 음성 인식과 PDF 처리를 위한 네이티브 모듈을 개발하고 두 운영체제의 빌드 6종을 관리했습니다.
+
+## 웹 프로젝트
 
 - [Fold](https://sunujun-portfolio.vercel.app/#project-fold)는 칸반 보드를 공유하고 회의 노트를 함께 편집할 수 있는 협업 도구입니다. [GitHub에서 협업 화면과 소스 보기](https://github.com/sunujun/fold-workspace) · [작업 1,000개로 측정한 성능 개선 기록](https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md)
 - [3D 스크롤 포트폴리오](https://sunujun-portfolio-3d.vercel.app/)에서 스크롤하면 Three.js로 만든 키보드 스위치가 분해되고 다시 조립됩니다. [3D 프로젝트 소스 보기](https://github.com/sunujun/sunujun-portfolio-3d)
 - [컨퍼런스 세션 플래너](https://sunujun-portfolio.vercel.app/#project-conference)에서 발표를 고르고 캘린더 파일을 내려받을 수 있습니다. [컨퍼런스 클론 소스와 설계 보기](https://github.com/sunujun/oliveyoung-conf-2026-clone)
 
-![공개 페이지에서 녹화한 타이포그래피 인트로](docs/screenshots/intro.gif)
+## 포트폴리오 구현
 
-홈에서는 약 4초 동안 “React로 웹을 만들고, React Native로 앱을 만듭니다.”라는 문장을 두 장면으로 보여 줍니다. 마지막에는 네 모서리가 기기 이미지에 맞춰 움직이며 [소개 화면](docs/screenshots/portfolio-live.jpg)이 드러납니다. 스크롤하거나 Esc 또는 ‘건너뛰기’를 누르면 즉시 본문을 볼 수 있습니다. 소개 화면 오른쪽 아래에서 다시 재생할 수 있습니다.
+React와 TypeScript로 만들었습니다. 약 4초 동안 “React Native로 앱을 만듭니다.”와 “설계부터 출시와 운영까지.”가 차례로 나타납니다. 마지막에는 네 모서리가 기기 이미지에 맞춰 움직이며 [소개 화면](docs/screenshots/portfolio-live.jpg)이 드러납니다. 스크롤하거나 Esc 또는 ‘건너뛰기’를 누르면 즉시 본문을 볼 수 있습니다. 소개 화면 오른쪽 아래에서 다시 재생할 수 있습니다.
 
 섹션이나 프로젝트 링크로 바로 들어오거나, 브라우저에서 뒤로 가기를 사용하거나, 기기에서 동작 줄이기를 켠 경우에는 인트로를 생략합니다. 자바스크립트를 끈 환경에서도 이력과 다운로드 링크는 그대로 보입니다.
 

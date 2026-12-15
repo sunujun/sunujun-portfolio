@@ -288,11 +288,29 @@ h1 em {
   color: #e2e4e0;
   font-weight: 550;
 }
+.featured-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 550;
+  color: var(--ink);
+}
+.featured-case strong,
+.featured-case svg {
+  color: var(--lime);
+}
+.featured-case:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .actions {
   gap: 12px;
 }
 .intro-copy .actions {
-  margin-top: 37px;
+  margin-top: 20px;
 }
 .action {
   display: inline-flex;
@@ -962,7 +980,7 @@ footer {
     line-height: 1.14;
   }
   .intro-copy .actions {
-    margin-top: 26px;
+    margin-top: 12px;
   }
   .action {
     min-height: 48px;

@@ -1,6 +1,6 @@
 export const profile = {
   name: '오성준',
-  role: '웹·모바일 개발자',
+  role: '모바일 앱 개발자',
   total: '4년 2개월',
   email: 'tiger8708@gmail.com',
   github: 'https://github.com/sunujun',
@@ -56,7 +56,7 @@ export const webProjects: Project[] = [
     period: '2026.12',
     headline: 'Three.js로 만든 키보드 스위치가 스크롤에 맞춰 분해되고 다시 조립됩니다.',
     summary:
-      '키캡이 들리고 스프링과 기판이 드러나는 동안 웹과 모바일 프로젝트, 채팅 성능 개선 사례를 차례로 소개합니다. 스크롤을 올리면 부품이 지나온 경로를 따라 되돌아갑니다.',
+      '스위치를 분해하고 다시 조립하는 동안 자동 근태 관리 앱과 채팅 성능 개선 사례, 협업 도구 Fold를 차례로 소개합니다. 스크롤을 올리면 부품이 지나온 경로를 따라 되돌아갑니다.',
     work: 'Three.js로 키캡, 스프링, 기판을 각각 모델링했습니다. 스크롤 위치를 기준으로 각 부품의 회전과 간격을 계산하고, 같은 위치에서 GSAP으로 제목과 설명을 전환했습니다.',
     result:
       '장면 번호를 누르면 원하는 사례로 바로 이동할 수 있습니다. WebGL을 지원하지 않는 환경에서는 같은 3D 모델을 렌더링한 이미지로 각 장면을 보여 줍니다.',
@@ -135,19 +135,6 @@ export const workProjects: Project[] = [
     tags: ['React Native', 'TypeScript', 'OKLCH', 'WebView'],
   },
   {
-    id: 'agents',
-    title: 'AI 코딩 워크플로우',
-    label: '개발 환경',
-    period: '2025.08 — 2026.06',
-    headline: '팀원 8명이 함께 쓰는 AI 코드 작성·검증 절차를 만들었습니다.',
-    summary:
-      '개발자마다 AI에 전달하는 프로젝트 설명과 작업 규칙이 달라서 같은 기능을 요청해도 결과가 제각각이었습니다.',
-    work: '프로젝트 구조와 코드 작성 규칙을 공통 문서로 정리했습니다. 요구사항 분석, 구현, 테스트와 리뷰를 나누고 Git Worktree에서 병렬로 작업하게 했습니다. 타입 검사나 테스트에 실패한 코드는 수정 단계로 돌아가도록 구성했습니다.',
-    result:
-      '팀원 8명이 실무에 도입했습니다. 도입 후 코드 리뷰에서 컨벤션 위반 지적은 0회였고, 개발팀 간담회에서 우수 사례로 선정됐습니다.',
-    tags: ['Claude Code', 'Git Worktree', 'TypeScript', 'ESLint'],
-  },
-  {
     id: 'moji',
     title: 'Moji',
     label: '소셜 앱',
@@ -172,9 +159,22 @@ export const workProjects: Project[] = [
     result: '다국어 환경을 적용하고 Jenkins와 GitLab으로 빌드를 자동화해 양대 스토어 출시까지 이어갔습니다.',
     tags: ['React Native', 'Reanimated', 'Gesture Handler', 'Jenkins'],
   },
+  {
+    id: 'agents',
+    title: 'AI 코딩 워크플로우',
+    label: '개발 환경',
+    period: '2025.08 — 2026.06',
+    headline: '팀원 8명이 함께 쓰는 AI 코드 작성·검증 절차를 만들었습니다.',
+    summary:
+      '개발자마다 AI에 전달하는 프로젝트 설명과 작업 규칙이 달라서 같은 기능을 요청해도 결과가 제각각이었습니다.',
+    work: '프로젝트 구조와 코드 작성 규칙을 공통 문서로 정리했습니다. 요구사항 분석, 구현, 테스트와 리뷰를 나누고 Git Worktree에서 병렬로 작업하게 했습니다. 타입 검사나 테스트에 실패한 코드는 수정 단계로 돌아가도록 구성했습니다.',
+    result:
+      '팀원 8명이 실무에 도입했습니다. 도입 후 코드 리뷰에서 컨벤션 위반 지적은 0회였고, 개발팀 간담회에서 우수 사례로 선정됐습니다.',
+    tags: ['Claude Code', 'Git Worktree', 'TypeScript', 'ESLint'],
+  },
 ]
 
-export const projects = [...webProjects, ...workProjects]
+export const projects = [...workProjects, ...webProjects]
 export const companies = [
   {
     name: '더블티',
@@ -211,11 +211,11 @@ export const companies = [
 ]
 
 export const skills = [
-  ['웹', 'React', 'TypeScript', 'JavaScript', 'React Router', 'Vite'],
   ['모바일', 'React Native', 'iOS', 'Android'],
   ['네이티브', 'Swift', 'Kotlin', 'BLE', 'Core Location'],
   ['상태·통신', 'Zustand', 'React Query', 'Socket.IO', 'Firebase'],
   ['테스트·배포', 'Vitest', 'Jest', 'Sentry', 'Jenkins', 'Vercel'],
+  ['웹', 'React', 'TypeScript', 'JavaScript', 'React Router', 'Vite'],
 ]
 export function projectFromHash(hash: string) {
   return projects.find((item) => hash === '#project-' + item.id)
