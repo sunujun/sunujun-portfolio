@@ -24,8 +24,8 @@ pdf = Canvas(
     initialFontName="Regular", initialFontSize=10, lang="ko-KR",
 )
 pdf.setAuthor("오성준")
-pdf.setTitle("오성준 | 모바일 앱 개발자 이력서")
-pdf.setSubject("React Native · iOS · Android · Swift · Kotlin · TypeScript · React")
+pdf.setTitle("오성준 | 모바일·웹 프론트엔드 개발자 이력서")
+pdf.setSubject("React Native · iOS · Android · Swift · Kotlin · React · TypeScript")
 pdf.setCreator("Seongjun Oh")
 
 
@@ -66,7 +66,7 @@ def project(y, dates, name, line1, line2):
     text(BODY, y + 30.2, line2)
 
 
-def web_project(y, title, kind, action, url, *lines):
+def web_project(y, title, kind, action, url):
     action_width = pdfmetrics.stringWidth(action, "Bold", 9.6)
     start = RIGHT - action_width - 12
     end = text(BODY, y, title, 11.8, INK, True)
@@ -78,20 +78,18 @@ def web_project(y, title, kind, action, url, *lines):
     pdf.line(RIGHT - 6, H - y + 7, RIGHT - 1, H - y + 7)
     pdf.line(RIGHT - 1, H - y + 7, RIGHT - 1, H - y + 2)
     pdf.linkURL(url, (BODY, H - y - 4, RIGHT, H - y + 12), relative=0, thickness=0)
-    for i, line in enumerate(lines, 1):
-        text(BODY, y + 15.5 * i, line)
 
 
 rule(27, width=1.2, color=INK)
 rule(27, end=LEFT + 56, width=3.5, color=LIME)
 end = text(LEFT, 70, "오성준", 33, INK, True)
-text(end + 15, 69, "모바일 앱 개발자", 14.9, ACCENT, True, end=388)
+text(end + 15, 69, "모바일·웹 프론트엔드 개발자", 14.9, ACCENT, True, end=388)
 contact(45, "Email", "tiger8708@gmail.com", "mailto:tiger8708@gmail.com")
 contact(61, "GitHub", "github.com/sunujun", "https://github.com/sunujun")
 contact(77, "Velog", "velog.io/@sunujun", "https://velog.io/@sunujun/posts")
 
-text(LEFT, 96, "React Native로 iOS와 Android 앱을 만들고, Swift와 Kotlin으로 네이티브 모듈을 개발합니다.", 12, INK, True)
-text(LEFT, 114, "기획 검토부터 양대 스토어 출시와 운영까지 맡았습니다. 채팅 화면의 평균 렌더링 시간을 60% 줄였습니다.", 11.2)
+text(LEFT, 96, "React Native로 iOS와 Android 앱을, React와 TypeScript로 웹 서비스를 만듭니다.", 12, INK, True)
+text(LEFT, 114, "앱 기획 검토부터 양대 스토어 출시와 운영까지 맡았습니다. 채팅 화면의 평균 렌더링 시간을 60% 줄였습니다.", 11.2)
 rule(131)
 
 end = text(LEFT, 155, "경력", 15.5, INK, True)
@@ -140,17 +138,16 @@ text(BODY, 595, "초기 기획부터 참여해 화면 구조와 탐색 동선을
 rule(612)
 text(LEFT, 636, "웹 프로젝트", 15.5, INK, True)
 web_project(
-    635, "Fold", "실시간 협업 도구  ·  Next.js, SSE, Yjs",
-    "개발 사례 보기", "https://sunujun-portfolio.vercel.app/#project-fold",
-    "가상 스크롤을 적용해 로컬 테스트에서 처음 그리는 카드를 1,000개에서 35개로 줄였습니다.",
+    635, "3D 스크롤 포트폴리오", "Three.js  ·  키보드 스위치 분해와 조립",
+    "사이트 보기", "https://sunujun-portfolio-3d.vercel.app/",
 )
 web_project(
-    672, "컨퍼런스 세션 플래너", "React  ·  시간 중복 확인과 캘린더 저장",
+    661, "컨퍼런스 세션 플래너", "React  ·  시간 중복 확인과 캘린더 저장",
     "데모 체험하기", "https://sunujun-portfolio.vercel.app/#project-conference",
 )
 web_project(
-    692, "3D 스크롤 포트폴리오", "Three.js  ·  키보드 스위치 분해와 조립",
-    "사이트 보기", "https://sunujun-portfolio-3d.vercel.app/",
+    687, "Fold", "Next.js  ·  실시간 작업 관리와 문서 공동 편집",
+    "개발 사례 보기", "https://sunujun-portfolio.vercel.app/#project-fold",
 )
 rule(710)
 text(LEFT, 730, "기술", 15, INK, True)

@@ -1,10 +1,10 @@
-# 오성준 · 모바일 앱 개발자 포트폴리오
+# 오성준 · 모바일·웹 프론트엔드 개발자 포트폴리오
 
 [포트폴리오](https://sunujun-portfolio.vercel.app/) · [이력서 PDF](https://sunujun-portfolio.vercel.app/seongjun-oh-resume.pdf) · [경력](https://sunujun-portfolio.vercel.app/#experience) · [앱 개발 실무](https://sunujun-portfolio.vercel.app/#projects) · [웹 프로젝트](https://sunujun-portfolio.vercel.app/#web)
 
-React Native로 iOS와 Android 앱을 만들고, Swift와 Kotlin으로 네이티브 모듈을 개발합니다. 4년 2개월 동안 앱 설계부터 스토어 출시와 운영까지 맡았습니다.
+React Native로 iOS와 Android 앱을, React와 TypeScript로 웹 서비스를 만듭니다. 4년 2개월 동안 앱 설계부터 네이티브 모듈 개발, 스토어 출시와 운영까지 맡았습니다.
 
-![모바일 앱 개발자 소개 화면과 타이포그래피 인트로](docs/screenshots/intro.gif)
+![모바일·웹 개발자 소개 화면과 타이포그래피 인트로](docs/screenshots/intro.gif)
 
 ## 앱 개발 실무
 
@@ -20,7 +20,7 @@ React Native로 iOS와 Android 앱을 만들고, Swift와 Kotlin으로 네이티
 
 ## 포트폴리오 구현
 
-React와 TypeScript로 만들었습니다. 약 4초 동안 “React Native로 앱을 만듭니다.”와 “설계부터 출시와 운영까지.”가 차례로 나타납니다. 마지막에는 네 모서리가 기기 이미지에 맞춰 움직이며 [소개 화면](docs/screenshots/portfolio-live.jpg)이 드러납니다. 스크롤하거나 Esc 또는 ‘건너뛰기’를 누르면 즉시 본문을 볼 수 있습니다. 소개 화면 오른쪽 아래에서 다시 재생할 수 있습니다.
+React와 TypeScript로 만들었습니다. 약 4초 동안 “React Native로 앱을 만들고, React로 웹도 만듭니다.”라는 문장이 두 장면에 걸쳐 나타납니다. 마지막에는 네 모서리가 기기 이미지에 맞춰 움직이며 [소개 화면](docs/screenshots/portfolio-live.jpg)이 드러납니다. 스크롤하거나 Esc 또는 ‘건너뛰기’를 누르면 즉시 본문을 볼 수 있습니다. 소개 화면 오른쪽 아래에서 다시 재생할 수 있습니다.
 
 섹션이나 프로젝트 링크로 바로 들어오거나, 브라우저에서 뒤로 가기를 사용하거나, 기기에서 동작 줄이기를 켠 경우에는 인트로를 생략합니다. 자바스크립트를 끈 환경에서도 이력과 다운로드 링크는 그대로 보입니다.
 

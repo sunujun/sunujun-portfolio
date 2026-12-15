@@ -122,7 +122,7 @@ function Header() {
 
 function ResumeLink() {
   return (
-    <a className="action download" href={profile.resume} download="오성준_모바일_앱_개발자_이력서.pdf">
+    <a className="action download" href={profile.resume} download="오성준_모바일_웹_프론트엔드_이력서.pdf">
       이력서 다운로드 <Download size={18} strokeWidth={2.2} />
     </a>
   )
@@ -157,7 +157,7 @@ function Hero({ replay }: { replay: () => void }) {
         <div className="intro-copy">
           <p className="eyebrow">
             <span className="signal" />
-            MOBILE APP DEVELOPER
+            FRONTEND DEVELOPER
           </p>
           <h1 id="title">
             {profile.role}
@@ -165,7 +165,7 @@ function Hero({ replay }: { replay: () => void }) {
             <em>{profile.name}</em>입니다.
           </h1>
           <p className="intro-text">
-            React Native로 iOS와 Android 앱을 만듭니다.
+            React Native로 앱을, React로 웹을 만듭니다.
             <br />
             <strong>{profile.total}</strong>간 앱 설계부터 출시와 운영까지 맡았습니다.
           </p>

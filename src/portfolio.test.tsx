@@ -7,9 +7,9 @@ it('renders all public resume essentials without client JavaScript', () => {
   const html = renderToString(<App />)
   for (const text of [
     '오성준',
-    '모바일 앱 개발자',
-    'MOBILE APP DEVELOPER',
-    'React Native로 iOS와 Android 앱을',
+    '모바일·웹 개발자',
+    'FRONTEND DEVELOPER',
+    'React Native로 앱을, React로 웹을 만듭니다.',
     '4년 2개월',
     '건국대학교',
     '컴퓨터공학부',
@@ -41,7 +41,7 @@ it('puts mobile experience before web in navigation, projects and skills', () =>
   expect(workProjects.at(-1)?.id).toBe('agents')
   expect(skills.slice(0, 2).map(([group]) => group)).toEqual(['모바일', '네이티브'])
   expect(skills.at(-1)?.[0]).toBe('웹')
-  expect(html).toContain('download="오성준_모바일_앱_개발자_이력서.pdf"')
+  expect(html).toContain('download="오성준_모바일_웹_프론트엔드_이력서.pdf"')
 })
 
 it('links to GitHub and Velog in both the hero and contact section', () => {
@@ -94,7 +94,7 @@ it('shows Fold alongside the 3D portfolio and the interactive session planner', 
   expect(html).not.toMatch(/영화 검색|search-movie|교과 프로젝트/)
   expect(projectFromHash('#project-movie')).toBeUndefined()
   expect(html).toContain('캘린더 저장')
-  expect(html).not.toMatch(/웹·모바일 개발자|오성준_웹모바일_프론트엔드/)
+  expect(html).not.toMatch(/모바일 앱 개발자|MOBILE APP DEVELOPER|오성준_모바일_앱_개발자/)
 })
 
 function webEntry(id: string) {
