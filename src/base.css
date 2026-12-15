@@ -676,6 +676,31 @@ summary:hover .case-name {
   color: var(--ink);
   margin: 18px 0 2px;
 }
+.case-preview {
+  display: block;
+  position: relative;
+  margin-top: 18px;
+  border-radius: 12px;
+}
+.case-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.case-preview svg {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+}
+.case-preview:is(:hover, :focus-visible) svg {
+  color: var(--lime);
+}
 .tags {
   gap: 8px;
   flex-wrap: wrap;

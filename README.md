@@ -2,8 +2,9 @@
 
 [공개 웹사이트](https://sunujun-portfolio.vercel.app/) · [공개 이력서 PDF](https://sunujun-portfolio.vercel.app/seongjun-oh-resume.pdf) · [웹 프로젝트](https://sunujun-portfolio.vercel.app/#web) · [시간표 데모](https://sunujun-portfolio.vercel.app/#project-conference) · [모바일 프로젝트 예시](https://sunujun-portfolio.vercel.app/#project-works)
 
-React와 TypeScript로 만든 개인 포트폴리오입니다. 회사별 경력에서 관련 프로젝트로 바로 이동할 수 있고, 웹 프로젝트 두 가지를 직접 체험할 수 있습니다.
+React와 TypeScript로 만든 개인 포트폴리오입니다. 회사별 경력에서 관련 프로젝트로 바로 이동할 수 있고, 웹 프로젝트 세 가지의 구현 과정과 결과를 확인할 수 있습니다.
 
+- [Fold](https://sunujun-portfolio.vercel.app/#project-fold)는 칸반 보드를 공유하고 회의 노트를 함께 편집할 수 있는 협업 도구입니다. [GitHub에서 협업 화면과 소스 보기](https://github.com/sunujun/fold-workspace) · [작업 1,000개로 측정한 성능 개선 기록](https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md)
 - [3D 스크롤 포트폴리오](https://sunujun-portfolio-3d.vercel.app/)에서 스크롤하면 Three.js로 만든 키보드 스위치가 분해되고 다시 조립됩니다. [3D 프로젝트 소스 보기](https://github.com/sunujun/sunujun-portfolio-3d)
 - [컨퍼런스 세션 플래너](https://sunujun-portfolio.vercel.app/#project-conference)에서 발표를 고르고 캘린더 파일을 내려받을 수 있습니다. [컨퍼런스 클론 소스와 설계 보기](https://github.com/sunujun/oliveyoung-conf-2026-clone)
 
@@ -60,4 +61,4 @@ npm run preview
 
 - 320px, 390px, 768px, 1440px에서 가로 넘침을 점검했습니다. [모바일 첫 화면](docs/screenshots/mobile.jpg)과 [웹 프로젝트 데모](docs/screenshots/web-demo.jpg)를 확인할 수 있습니다.
 - 이력 필수 정보, 회사와 프로젝트 연결, 직접 링크 판정, 앵커와 다운로드 링크를 테스트합니다. 글꼴 두 파일의 용량 상한은 550kB입니다.
-- 브라우저와 스마트폰 일러스트는 생성형 이미지 도구로 만들었습니다. 프로젝트 아이콘은 제품을 구분하기 위해 새로 그린 SVG입니다. 사용 패키지 고지는 [라이선스 폴더](public/licenses/)에 있습니다.
+- 브라우저와 스마트폰 일러스트는 생성형 이미지 도구로 만들었습니다. Fold에는 [원본 프로젝트](https://github.com/sunujun/fold-workspace)의 로고와 [보드 화면](public/fold-board.jpg)을 사용했습니다. 사용 패키지 고지는 [라이선스 폴더](public/licenses/)에 있습니다.

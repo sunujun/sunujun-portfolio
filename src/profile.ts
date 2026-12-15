@@ -18,10 +18,37 @@ export type Project = {
   work: string
   result: string
   tags: string[]
-  links?: { demo: string; source: string }
+  preview?: { src: string; alt: string; width: number; height: number }
+  links?: { primary: { label: string; href: string }; source: string }
 }
 
 export const webProjects: Project[] = [
+  {
+    id: 'fold',
+    title: 'Fold',
+    label: '실시간 협업 도구',
+    period: '2026.12',
+    headline: '팀원과 칸반 보드를 공유하고 회의 노트를 동시에 편집할 수 있습니다.',
+    summary:
+      '같은 작업을 보드, 목록, 타임라인으로 볼 수 있습니다. 협업 체험에서는 두 팀원의 화면이 나란히 열립니다. 한쪽에서 작업을 ‘검토 중’으로 바꾸면 다른 쪽 목록에도 바로 반영됩니다.',
+    work: '작업 변경은 SSE로 전달하고, 여러 사람이 동시에 입력한 문서는 Yjs로 병합했습니다. 칸반 보드에는 카드마다 높이를 측정하는 가상 스크롤을 적용해 화면 주변의 카드만 렌더링했습니다.',
+    result:
+      '작업 1,000개가 있는 보드에서 처음 그리는 카드를 1,000개에서 35개로 줄였습니다. 로컬 데스크톱에서 5회 측정한 결과, 첫 콘텐츠 표시 시간의 중앙값이 208ms에서 88ms로 줄었습니다.',
+    tags: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'SSE', 'Yjs', 'SQLite'],
+    preview: {
+      src: '/fold-board.jpg',
+      alt: 'Fold에서 Orbit 앱 리뉴얼 작업을 할 일, 진행 중, 검토 중, 완료로 나눈 칸반 보드',
+      width: 1440,
+      height: 900,
+    },
+    links: {
+      primary: {
+        label: '성능 개선 기록',
+        href: 'https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md',
+      },
+      source: 'https://github.com/sunujun/fold-workspace',
+    },
+  },
   {
     id: 'portfolio-3d',
     title: '3D 스크롤 포트폴리오',
@@ -35,7 +62,7 @@ export const webProjects: Project[] = [
       '장면 번호를 누르면 원하는 사례로 바로 이동할 수 있습니다. WebGL을 지원하지 않는 환경에서는 같은 3D 모델을 렌더링한 이미지로 각 장면을 보여 줍니다.',
     tags: ['React', 'TypeScript', 'Three.js', 'GSAP', 'Lenis'],
     links: {
-      demo: 'https://sunujun-portfolio-3d.vercel.app/',
+      primary: { label: '3D 데모 열기', href: 'https://sunujun-portfolio-3d.vercel.app/' },
       source: 'https://github.com/sunujun/sunujun-portfolio-3d',
     },
   },

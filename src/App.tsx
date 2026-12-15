@@ -280,14 +280,17 @@ function ProjectGroup({
         <div className="cases">
           {items.map((item) => (
             <Fragment key={item.id}>
-              <details
-                id={'project-' + item.id}
-                onToggle={(event) => {
-                  if (!event.currentTarget.open && location.hash === '#project-' + item.id)
-                    history.replaceState(null, '', '#' + id)
-                }}
-              >
-                <summary>
+              <details id={'project-' + item.id}>
+                <summary
+                  onClick={(event) => {
+                    // The native toggle event can arrive after navigation to a new fragment.
+                    if (
+                      event.currentTarget.closest('details')?.open &&
+                      location.hash === '#project-' + item.id
+                    )
+                      history.replaceState(history.state, '', '#' + id)
+                  }}
+                >
                   <ProjectIcon id={item.id} />
                   <span className="case-body">
                     <span className="case-name">
@@ -300,6 +303,18 @@ function ProjectGroup({
                 <div className="case-detail">
                   <p className="case-period">{item.period}</p>
                   <p>{item.summary}</p>
+                  {item.preview && (
+                    <a
+                      className="case-preview"
+                      href={item.preview.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.title + ' 화면 크게 보기 (새 탭)'}
+                    >
+                      <img {...item.preview} loading="lazy" decoding="async" />
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </a>
+                  )}
                   {item.id === 'conference' && <Planner />}
                   <h3>맡은 일</h3>
                   <p>{item.work}</p>
@@ -314,10 +329,15 @@ function ProjectGroup({
               </details>
               {item.links && (
                 <div className="case-links">
-                  <a href={item.links.demo} target="_blank" rel="noopener noreferrer">
-                    3D 데모 열기 <ArrowUpRight size={16} aria-hidden="true" />
+                  <a href={item.links.primary.href} target="_blank" rel="noopener noreferrer">
+                    {item.links.primary.label} <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
-                  <a href={item.links.source} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={item.links.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.title + ' GitHub 소스'}
+                  >
                     <Github size={16} aria-hidden="true" /> GitHub 소스
                   </a>
                 </div>

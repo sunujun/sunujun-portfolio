@@ -42,7 +42,7 @@ it('links to GitHub and Velog in both the hero and contact section', () => {
 it('links every career entry to an existing project and covers every project', () => {
   expect(companies).toHaveLength(4)
   expect(workProjects).toHaveLength(7)
-  expect(projects).toHaveLength(9)
+  expect(projects).toHaveLength(10)
   const ids = projects.map((p) => p.id)
   expect(new Set(ids).size).toBe(projects.length)
   expect(new Set(companies.flatMap((c) => c.projects))).toEqual(new Set(workProjects.map((p) => p.id)))
@@ -67,9 +67,9 @@ it('exports unique anchors, every project title and a download link', () => {
   expect(html).toContain('https://github.com/sunujun')
 })
 
-it('keeps the interactive session planner alongside the 3D portfolio', () => {
+it('shows Fold alongside the 3D portfolio and the interactive session planner', () => {
   const html = renderToString(<App />)
-  expect(webProjects.map((p) => p.id)).toEqual(['portfolio-3d', 'conference'])
+  expect(webProjects.map((p) => p.id)).toEqual(['fold', 'portfolio-3d', 'conference'])
   expect(html).toContain('href="#web"')
   expect(html).toContain('웹 프로젝트')
   expect(html).toContain('컨퍼런스 세션 플래너')
@@ -79,13 +79,34 @@ it('keeps the interactive session planner alongside the 3D portfolio', () => {
   expect(html).not.toMatch(/REACT NATIVE DEVELOPER|오성준_모바일개발자/)
 })
 
-it('links the 3D demo and source directly from the collapsed web project list', () => {
+function webEntry(id: string) {
   const html = renderToString(<App />)
   const web = html.split('<section id="web"')[1].split('</section>')[0]
-  const visible = web.replace(/<details\b[\s\S]*?<\/details>/g, '')
-  expect(web).toContain('<details id="project-portfolio-3d">')
-  expect(web).toContain('3D 스크롤 포트폴리오')
-  expect(web).toContain('Three.js')
+  const anchor = '<details id="project-' + id + '">'
+  expect(web).toContain(anchor)
+  const [content, visible] = web.split(anchor)[1].split('<details ')[0].split('</details>')
+  return { content, visible }
+}
+
+it('links the Fold report and source without implying a live demo, even before hydration', () => {
+  const { content, visible } = webEntry('fold')
+  expect(content).toContain('Fold')
+  expect(content).toContain('Yjs')
+  expect(content).toContain('1,000')
+  expect(content).toContain('35개')
+  expect(content).toContain('src="/fold-board.jpg"')
+  expect(content).toContain('loading="lazy"')
+  expect(visible).toContain('성능 개선 기록')
+  expect(visible).toContain('href="https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md"')
+  expect(visible).toContain('href="https://github.com/sunujun/fold-workspace"')
+  expect(visible).not.toMatch(/데모|localhost|127\.0\.0\.1/)
+  expect(visible.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(2)
+})
+
+it('links the 3D demo and source directly from the collapsed web project list', () => {
+  const { content, visible } = webEntry('portfolio-3d')
+  expect(content).toContain('3D 스크롤 포트폴리오')
+  expect(content).toContain('Three.js')
   expect(visible).toContain('href="https://sunujun-portfolio-3d.vercel.app/"')
   expect(visible).toContain('href="https://github.com/sunujun/sunujun-portfolio-3d"')
   expect(visible).toContain('3D 데모 열기')
