@@ -11,6 +11,20 @@ type Artwork = {
 }
 
 const artwork: Record<string, Artwork> = {
+  'portfolio-3d': {
+    light: '#d5e1ff',
+    dark: '#86a0fc',
+    ink: '#142ba5',
+    glyph: (
+      <g transform="rotate(13 32 32)" strokeLinejoin="round" strokeLinecap="round">
+        <rect x="13" y="25" width="38" height="28" rx="5" fill="#12214d" stroke="#edf2ff" />
+        <path d="M19 49h4m18 0h4" stroke="#ffc776" strokeWidth="3" />
+        <path d="M15 16h34l5 23q1 6-6 6H16q-7 0-6-6Z" fill="currentColor" />
+        <rect x="14" y="11" width="36" height="27" rx="6" fill="#3657f3" stroke="#748fff" />
+        <path d="m25 21-5 4 5 4m14-8 5 4-5 4m-9 2 4-12" fill="none" stroke="white" strokeWidth="3" />
+      </g>
+    ),
+  },
   conference: {
     light: '#444b42',
     dark: '#171b19',

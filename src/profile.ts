@@ -8,7 +8,37 @@ export const profile = {
   resume: '/seongjun-oh-resume.pdf',
 }
 
-export const webProjects = [
+export type Project = {
+  id: string
+  title: string
+  label: string
+  period: string
+  headline: string
+  summary: string
+  work: string
+  result: string
+  tags: string[]
+  links?: { demo: string; source: string }
+}
+
+export const webProjects: Project[] = [
+  {
+    id: 'portfolio-3d',
+    title: '3D 스크롤 포트폴리오',
+    label: '인터랙티브 웹',
+    period: '2026.12',
+    headline: 'Three.js로 만든 키보드 스위치가 스크롤에 맞춰 분해되고 다시 조립됩니다.',
+    summary:
+      '키캡이 들리고 스프링과 기판이 드러나는 동안 웹과 모바일 프로젝트, 채팅 성능 개선 사례를 차례로 소개합니다. 스크롤을 올리면 부품이 지나온 경로를 따라 되돌아갑니다.',
+    work: 'Three.js로 키캡, 스프링, 기판을 각각 모델링했습니다. 스크롤 위치를 기준으로 각 부품의 회전과 간격을 계산하고, 같은 위치에서 GSAP으로 제목과 설명을 전환했습니다.',
+    result:
+      '장면 번호를 누르면 원하는 사례로 바로 이동할 수 있습니다. WebGL을 지원하지 않는 환경에서는 같은 3D 모델을 렌더링한 이미지로 각 장면을 보여 줍니다.',
+    tags: ['React', 'TypeScript', 'Three.js', 'GSAP', 'Lenis'],
+    links: {
+      demo: 'https://sunujun-portfolio-3d.vercel.app/',
+      source: 'https://github.com/sunujun/sunujun-portfolio-3d',
+    },
+  },
   {
     id: 'conference',
     title: '컨퍼런스 세션 플래너',
@@ -24,7 +54,7 @@ export const webProjects = [
   },
 ]
 
-export const workProjects = [
+export const workProjects: Project[] = [
   {
     id: 'works',
     title: 'DoubleUWorks',
@@ -118,7 +148,6 @@ export const workProjects = [
 ]
 
 export const projects = [...webProjects, ...workProjects]
-export type Project = (typeof projects)[number]
 export const companies = [
   {
     name: '더블티',

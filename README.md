@@ -2,7 +2,10 @@
 
 [공개 웹사이트](https://sunujun-portfolio.vercel.app/) · [공개 이력서 PDF](https://sunujun-portfolio.vercel.app/seongjun-oh-resume.pdf) · [웹 프로젝트](https://sunujun-portfolio.vercel.app/#web) · [시간표 데모](https://sunujun-portfolio.vercel.app/#project-conference) · [모바일 프로젝트 예시](https://sunujun-portfolio.vercel.app/#project-works)
 
-React와 TypeScript로 만든 개인 포트폴리오입니다. 회사별 경력에서 관련 프로젝트로 바로 이동할 수 있고, 세션 플래너에서는 발표를 골라 캘린더 파일을 내려받을 수 있습니다. [컨퍼런스 클론 전체 소스와 설계](https://github.com/sunujun/oliveyoung-conf-2026-clone)는 별도 저장소에서 관리합니다.
+React와 TypeScript로 만든 개인 포트폴리오입니다. 회사별 경력에서 관련 프로젝트로 바로 이동할 수 있고, 웹 프로젝트 두 가지를 직접 체험할 수 있습니다.
+
+- [3D 스크롤 포트폴리오](https://sunujun-portfolio-3d.vercel.app/)에서 스크롤하면 Three.js로 만든 키보드 스위치가 분해되고 다시 조립됩니다. [3D 프로젝트 소스 보기](https://github.com/sunujun/sunujun-portfolio-3d)
+- [컨퍼런스 세션 플래너](https://sunujun-portfolio.vercel.app/#project-conference)에서 발표를 고르고 캘린더 파일을 내려받을 수 있습니다. [컨퍼런스 클론 소스와 설계 보기](https://github.com/sunujun/oliveyoung-conf-2026-clone)
 
 ![공개 페이지에서 녹화한 타이포그래피 인트로](docs/screenshots/intro.gif)
 

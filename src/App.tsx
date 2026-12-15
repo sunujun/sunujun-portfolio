@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
   ArrowDownRight,
@@ -254,7 +254,7 @@ function ProjectList() {
   }, [])
   return (
     <>
-      <ProjectGroup id="web" title="웹 프로젝트" subtitle="Web project" items={webProjects} />
+      <ProjectGroup id="web" title="웹 프로젝트" subtitle="Web projects" items={webProjects} />
       <ProjectGroup id="projects" title="실무 프로젝트" subtitle="Professional work" items={workProjects} />
     </>
   )
@@ -279,39 +279,50 @@ function ProjectGroup({
         </div>
         <div className="cases">
           {items.map((item) => (
-            <details
-              key={item.id}
-              id={'project-' + item.id}
-              onToggle={(event) => {
-                if (!event.currentTarget.open && location.hash === '#project-' + item.id)
-                  history.replaceState(null, '', '#' + id)
-              }}
-            >
-              <summary>
-                <ProjectIcon id={item.id} />
-                <span className="case-body">
-                  <span className="case-name">
-                    {item.title} <span>{item.label}</span>
+            <Fragment key={item.id}>
+              <details
+                id={'project-' + item.id}
+                onToggle={(event) => {
+                  if (!event.currentTarget.open && location.hash === '#project-' + item.id)
+                    history.replaceState(null, '', '#' + id)
+                }}
+              >
+                <summary>
+                  <ProjectIcon id={item.id} />
+                  <span className="case-body">
+                    <span className="case-name">
+                      {item.title} <span>{item.label}</span>
+                    </span>
+                    <span className="headline">{item.headline}</span>
                   </span>
-                  <span className="headline">{item.headline}</span>
-                </span>
-                <ChevronDown className="expander" aria-hidden size={21} />
-              </summary>
-              <div className="case-detail">
-                <p className="case-period">{item.period}</p>
-                <p>{item.summary}</p>
-                {item.id === 'conference' && <Planner />}
-                <h3>맡은 일</h3>
-                <p>{item.work}</p>
-                <h3>결과</h3>
-                <p>{item.result}</p>
-                <ul className="tags">
-                  {item.tags.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            </details>
+                  <ChevronDown className="expander" aria-hidden size={21} />
+                </summary>
+                <div className="case-detail">
+                  <p className="case-period">{item.period}</p>
+                  <p>{item.summary}</p>
+                  {item.id === 'conference' && <Planner />}
+                  <h3>맡은 일</h3>
+                  <p>{item.work}</p>
+                  <h3>결과</h3>
+                  <p>{item.result}</p>
+                  <ul className="tags">
+                    {item.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+              {item.links && (
+                <div className="case-links">
+                  <a href={item.links.demo} target="_blank" rel="noopener noreferrer">
+                    3D 데모 열기 <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                  <a href={item.links.source} target="_blank" rel="noopener noreferrer">
+                    <Github size={16} aria-hidden="true" /> GitHub 소스
+                  </a>
+                </div>
+              )}
+            </Fragment>
           ))}
         </div>
       </div>

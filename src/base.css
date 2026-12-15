@@ -574,14 +574,12 @@ h1 em {
   color: var(--lime);
 }
 .cases details {
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
   scroll-margin-top: 16px;
 }
 .cases details:first-child {
   margin-top: -24px;
-}
-.cases details:last-child {
-  border-bottom: 0;
+  border-top: 0;
 }
 .cases summary {
   display: flex;
@@ -593,6 +591,32 @@ h1 em {
 }
 .cases summary::-webkit-details-marker {
   display: none;
+}
+.cases details:not([open]):has(+ .case-links) summary {
+  padding-bottom: 7px;
+}
+.case-links {
+  display: flex;
+  gap: 4px 23px;
+  flex-wrap: wrap;
+  margin: 0 0 16px 78px;
+}
+.case-links a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 42px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #d4d9cd;
+}
+.case-links a:first-child,
+.case-links a:hover {
+  color: var(--lime);
+}
+.case-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .case-body {
   flex: 1;
@@ -1033,6 +1057,14 @@ footer {
   .case-detail {
     font-size: 15px;
     padding: 0 0 25px;
+  }
+  .case-links {
+    margin: 0 0 13px 57px;
+    column-gap: 16px;
+  }
+  .case-links a {
+    font-size: 14px;
+    min-height: 44px;
   }
   .skills-info dl > div {
     display: block;
