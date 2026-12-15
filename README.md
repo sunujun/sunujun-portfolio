@@ -51,7 +51,9 @@ npm run preview
 
 ## 배포와 검증
 
-[GitHub Actions](.github/workflows/checks.yml)에서 코드 형식과 테스트, 빌드, 글꼴 용량을 검사합니다. Vercel에는 `dist/`의 정적 파일만 별도로 배포합니다.
+`main`에 푸시하거나 풀 리퀘스트를 병합하면 Vercel이 [공개 포트폴리오](https://sunujun-portfolio.vercel.app/)를 자동으로 갱신합니다. 다른 브랜치에 푸시하면 변경 사항을 미리 볼 수 있는 별도 주소가 생성됩니다.
+
+[Vercel 빌드 설정](vercel.json)에 따라 `npm ci`로 의존성을 설치하고 `npm run build`로 본문을 미리 렌더링합니다. 배포 대상은 공개 이력서 PDF가 포함된 `dist/`입니다. [GitHub Actions](.github/workflows/checks.yml)는 배포와 별도로 코드 형식과 테스트, 빌드, 글꼴 용량을 검사합니다.
 
 - 320px, 390px, 768px, 1440px에서 가로 넘침을 점검했습니다. [모바일 첫 화면](docs/screenshots/mobile.jpg)과 [웹 프로젝트 데모](docs/screenshots/web-demo.jpg)를 확인할 수 있습니다.
 - 이력 필수 정보, 회사와 프로젝트 연결, 직접 링크 판정, 앵커와 다운로드 링크를 테스트합니다. 글꼴 두 파일의 용량 상한은 550kB입니다.
