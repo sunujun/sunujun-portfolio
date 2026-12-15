@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.env*
+!.env.example
+coverage/
+artifacts/
+.vercel/
+.venv/
+__pycache__/
+
+# The conference clone has its own Git repository.
+/archive/
+/docs/previous/
+/docs/superpowers/
+
+# Only the résumé prepared for the website is public.
+*.pdf
+!/public/seongjun-oh-resume.pdf

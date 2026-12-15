@@ -1,0 +1,34 @@
+{
+  "name": "seongjun-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "test": "vitest run --dir src",
+    "build:portfolio": "npm run build",
+    "dev:portfolio": "vite",
+    "format:check": "prettier --check src scripts vite.config.ts tsconfig.json index.html",
+    "check:fonts": "node scripts/check-fonts.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.545.0",
+    "pretendard": "^1.3.9",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "prettier": "3.10.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

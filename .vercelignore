@@ -1,0 +1,6 @@
+archive/
+artifacts/
+docs/
+.github/
+**/*.pdf
+!public/seongjun-oh-resume.pdf
