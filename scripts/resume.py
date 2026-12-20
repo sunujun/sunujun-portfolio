@@ -1,4 +1,4 @@
-"""Rebuild the public A4 résumé after npm ci and pip install reportlab."""
+"""Rebuild the legacy one-page résumé locally without replacing the public PDF."""
 
 from pathlib import Path
 
@@ -10,7 +10,8 @@ from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "node_modules/pretendard/dist/public/static/alternative"
-OUT = ROOT / "public/seongjun-oh-resume.pdf"
+OUT = ROOT / "artifacts/seongjun-oh-resume-one-page.pdf"
+OUT.parent.mkdir(exist_ok=True)
 W, H = A4
 LEFT, BODY, RIGHT = 39, 164, W - 39
 INK, TEXT, MUTED = "#151C1B", "#303A38", "#546360"

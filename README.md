@@ -37,7 +37,7 @@ React와 TypeScript로 만들었습니다. 약 4초 동안 “React Native로 �
 | 직접 체험하는 세션 선택 및 캘린더 생성 | [src/PlannerDemo.tsx](src/PlannerDemo.tsx) · [src/planner.ts](src/planner.ts) |
 | 프로젝트별 일러스트 아이콘 | [src/ProjectIcon.tsx](src/ProjectIcon.tsx) |
 | 색상, 타이포그래피, 반응형 규칙과 움직임 | [src/base.css](src/base.css) |
-| A4 한 쪽 이력서 원고와 완성본 | [scripts/resume.py](scripts/resume.py) · [공개용 PDF](public/seongjun-oh-resume.pdf) |
+| 이력서 다운로드 (A4 두 쪽) | [공개용 PDF](public/seongjun-oh-resume.pdf) |
 | 페이지 제목, 공유 카드, 대표 주소 | [index.html](index.html) · [미리보기](public/web-mobile-preview.jpg) · [검색용 사이트맵](public/sitemap.xml) |
 
 웹사이트와 PDF의 원고는 별도로 관리합니다. [연락처](docs/screenshots/contact.jpg)와 첫 화면, 공개 이력서에서 [GitHub](https://github.com/sunujun)와 [Velog](https://velog.io/@sunujun/posts)로 이동할 수 있습니다. 경력과 프로젝트는 2026년 12월 기준입니다.
@@ -61,7 +61,7 @@ npm run check:fonts
 npm run preview
 ```
 
-화면에 필요한 패키지만 설치하면 이미 생성된 PDF를 그대로 사용할 수 있습니다. 이력서 원고를 바꿨을 때만 Python 가상환경에 ReportLab을 설치하고 `python3 scripts/resume.py`를 실행한 뒤 PDF의 한글 표시와 줄바꿈을 확인하세요.
+이력서를 갱신할 때는 이 저장소와 [3D 포트폴리오](https://github.com/sunujun/sunujun-portfolio-3d)의 `public/seongjun-oh-resume.pdf`를 같은 공개용 PDF로 교체합니다. [이전 한 쪽 이력서 생성 스크립트](scripts/resume.py)는 비교용 파일을 `artifacts/`에만 저장합니다.
 
 ## 배포와 검증
 
