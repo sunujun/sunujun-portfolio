@@ -28,6 +28,7 @@ import {
   aiProject,
   type Project,
 } from './profile'
+import { FramepickDemo } from './FramepickDemo'
 import { ProofrunDemo } from './ProofrunDemo'
 import { ProjectIcon } from './ProjectIcon'
 
@@ -314,6 +315,12 @@ function AiWorkflow() {
             <Check size={19} strokeWidth={2.5} aria-hidden="true" />
             {aiProject.result}
           </p>
+          <a className="proofrun-jump" href="#project-framepick">
+            <span>개인 프로젝트</span>
+            <strong>
+              Framepick의 화면 분석 실험 보기 <ArrowDownRight aria-hidden="true" size={18} />
+            </strong>
+          </a>
           <a className="proofrun-jump" href="#project-proofrun">
             <span>개인 프로젝트</span>
             <strong>
@@ -384,6 +391,7 @@ function ProjectGroup({
                   {item.id === 'conference' && <Planner />}
                   <h3>{item.workLabel ?? '맡은 일'}</h3>
                   <p>{item.work}</p>
+                  {item.id === 'framepick' && <FramepickDemo />}
                   {item.id === 'proofrun' && <ProofrunDemo />}
                   {item.readCounts && (
                     <div className="read-check">

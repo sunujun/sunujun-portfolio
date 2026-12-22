@@ -14,6 +14,7 @@ React Native로 iOS와 Android 앱을, React와 TypeScript로 웹 서비스를 �
 
 ## 웹 프로젝트
 
+- [Framepick](https://sunujun-portfolio.vercel.app/#project-framepick)은 웹 화면을 분석하고 분류하는 로컬 도구입니다. 같은 50곳에서 설정 오탐은 8건에서 4건으로 줄고 누락은 4건으로 남았습니다. 학습 자료를 더 넣어도 오탐이 늘었던 버전을 포함해 실험 세 가지를 비교할 수 있습니다. [판단 과정](https://github.com/sunujun/framepick/blob/main/docs/decisions.md) · [익명 평가 자료와 재계산 코드](https://github.com/sunujun/framepick/tree/main/evaluation)
 - [Proofrun](https://github.com/sunujun/proofrun)은 코딩 에이전트의 수정 전후에 실패하거나 사라진 테스트를 찾습니다. 카드 저장 테스트의 성공과 실패에 따라 로컬 모델의 추천이 어떻게 달라지는지 비교할 수 있습니다. [평가 코드 보기](https://github.com/sunujun/proofrun/blob/main/advisor/evaluate.py)
 - [Fold](https://sunujun-portfolio.vercel.app/#project-fold)는 칸반 보드를 공유하고 회의 노트를 함께 편집할 수 있는 협업 도구입니다. [GitHub에서 협업 화면과 소스 보기](https://github.com/sunujun/fold-workspace) · [작업 1,000개로 측정한 성능 개선 기록](https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md)
 - [3D 스크롤 포트폴리오](https://sunujun-portfolio-3d.vercel.app/)에서 스크롤하면 Three.js로 만든 키보드 스위치가 분해되고 다시 조립됩니다. [3D 프로젝트 소스 보기](https://github.com/sunujun/sunujun-portfolio-3d)

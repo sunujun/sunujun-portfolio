@@ -126,7 +126,7 @@ it('links to GitHub and Velog in both the hero and contact section', () => {
 it('links every career entry to an existing project and covers every project', () => {
   expect(companies).toHaveLength(4)
   expect(workProjects).toHaveLength(7)
-  expect(projects).toHaveLength(11)
+  expect(projects).toHaveLength(12)
   const ids = projects.map((p) => p.id)
   expect(new Set(ids).size).toBe(projects.length)
   expect(new Set(companies.flatMap((c) => c.projects))).toEqual(new Set(workProjects.map((p) => p.id)))
@@ -153,7 +153,13 @@ it('exports unique anchors, every project title and a download link', () => {
 
 it('shows Fold alongside the 3D portfolio and the interactive session planner', () => {
   const html = renderToString(<App />)
-  expect(webProjects.map((p) => p.id)).toEqual(['proofrun', 'fold', 'portfolio-3d', 'conference'])
+  expect(webProjects.map((p) => p.id)).toEqual([
+    'framepick',
+    'proofrun',
+    'fold',
+    'portfolio-3d',
+    'conference',
+  ])
   expect(html).toContain('href="#web"')
   expect(html).toContain('웹 프로젝트')
   expect(html).toContain('컨퍼런스 세션 플래너')
@@ -221,4 +227,29 @@ it('links AI work to a separate personal project with reproducible, recorded rec
   expect(entry).toContain('href="https://github.com/sunujun/proofrun"')
   expect(entry).toContain('href="https://github.com/sunujun/proofrun/blob/main/advisor/evaluate.py"')
   expect(entry).not.toContain('정확도')
+})
+
+it('connects the AI workflow to recorded Framepick trials and their public evidence', () => {
+  const { content, visible } = webEntry('framepick')
+  const workflow = renderToString(<App />)
+    .split('id="project-agents"')[1]
+    .split('id="web"')[0]
+  expect(workflow).toContain('href="#project-framepick"')
+  expect(companies.flatMap((company) => company.projects)).not.toContain('framepick')
+  for (const t of [
+    '같은 50곳',
+    '설정으로 잘못 분류한 화면',
+    'v6.1',
+    'v6.2',
+    '11건 중 7건',
+    '자동 적용을 보류한 이유',
+    'Playwright',
+    'SigLIP',
+  ])
+    expect(content).toContain(t)
+  expect(content.match(/aria-pressed="true"/g)).toHaveLength(1)
+  expect(visible).toContain('href="https://github.com/sunujun/framepick/blob/main/docs/decisions.md"')
+  expect(visible).toContain('href="https://github.com/sunujun/framepick"')
+  expect(visible.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(2)
+  expect(visible).not.toMatch(/localhost|127\.0\.0\.1/)
 })

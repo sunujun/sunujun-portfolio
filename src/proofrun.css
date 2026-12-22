@@ -122,3 +122,8 @@
     margin-top: 1em;
   }
 }
+
+.proofrun-jump + .proofrun-jump {
+  margin-top: 0;
+  border-top: 0;
+}
