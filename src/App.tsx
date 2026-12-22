@@ -22,15 +22,19 @@ import {
   companies,
   skills,
   projectFromHash,
+  chatRender,
   webProjects,
-  workProjects,
+  appProjects,
+  aiProject,
   type Project,
 } from './profile'
+import { ProofrunDemo } from './ProofrunDemo'
 import { ProjectIcon } from './ProjectIcon'
 
 const navigation = [
   ['experience', '경력'],
   ['projects', '앱 개발 실무'],
+  ['project-agents', 'AI 활용'],
   ['web', '웹 프로젝트'],
   ['skills', '기술과 학력'],
   ['contact', '연락하기'],
@@ -167,11 +171,28 @@ function Hero({ replay }: { replay: () => void }) {
           <p className="intro-text">
             React Native로 앱을, React로 웹을 만듭니다.
             <br />
-            <strong>{profile.total}</strong>간 앱 설계부터 출시와 운영까지 맡았습니다.
+            <strong>{profile.total}</strong>간 앱 설계부터 운영까지 맡았습니다.
           </p>
-          <a className="featured-case" href="#project-works">
-            채팅 렌더링 개선 <strong>20ms → 8ms</strong> <ArrowDownRight size={16} aria-hidden="true" />
-          </a>
+          <div className="highlights" role="group" aria-label="대표 실무 성과">
+            <a href="#project-haimdall">
+              <strong>15개 언어</strong>
+              <span>
+                다국어 번역 <ArrowDownRight size={15} aria-hidden="true" />
+              </span>
+            </a>
+            <a href="#project-works">
+              <strong>약 {chatRender.reduction}% 단축</strong>
+              <span>
+                채팅 렌더링 <ArrowDownRight size={15} aria-hidden="true" />
+              </span>
+            </a>
+            <a href="#project-agents">
+              <strong>팀원 8명</strong>
+              <span>
+                AI 코드 검증 <ArrowDownRight size={15} aria-hidden="true" />
+              </span>
+            </a>
+          </div>
           <div className="actions">
             <ResumeLink />
             <ProfileLinks />
@@ -243,12 +264,15 @@ function Experience() {
 
 function ProjectList() {
   useEffect(() => {
-    function follow() {
+    function follow(event?: HashChangeEvent) {
       const item = projectFromHash(location.hash)
       if (!item) return
-      const target = document.getElementById('project-' + item.id) as HTMLDetailsElement
-      target.open = true
-      target.querySelector('summary')?.focus({ preventScroll: true })
+      const target = document.getElementById('project-' + item.id)
+      if (!target) return
+      if (target instanceof HTMLDetailsElement) {
+        target.open = true
+        if (event) target.querySelector('summary')?.focus({ preventScroll: true })
+      }
       target.scrollIntoView({ block: 'start', behavior: 'instant' })
     }
     follow()
@@ -257,9 +281,48 @@ function ProjectList() {
   }, [])
   return (
     <>
-      <ProjectGroup id="projects" title="앱 개발 실무" subtitle="Mobile development" items={workProjects} />
+      <ProjectGroup id="projects" title="앱 개발 실무" subtitle="Mobile development" items={appProjects} />
+      <AiWorkflow />
       <ProjectGroup id="web" title="웹 프로젝트" subtitle="Web projects" items={webProjects} />
     </>
+  )
+}
+
+function AiWorkflow() {
+  return (
+    <section id="project-agents" className="band workflow" aria-label={aiProject.title}>
+      <div className="wrap columns">
+        <div className="section-side">
+          <SectionTitle korean="AI 활용" english="AI workflow" />
+        </div>
+        <div>
+          <p className="case-period">더블티 &nbsp; / &nbsp; {aiProject.period}</p>
+          <h3>{aiProject.headline}</h3>
+          <p className="summary">{aiProject.summary}</p>
+          <ol className="workflow-steps">
+            {aiProject.steps.map(({ title, text }, i) => (
+              <li key={title}>
+                <span aria-hidden="true">0{i + 1}</span>
+                <div>
+                  <h4>{title}</h4>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="workflow-result">
+            <Check size={19} strokeWidth={2.5} aria-hidden="true" />
+            {aiProject.result}
+          </p>
+          <a className="proofrun-jump" href="#project-proofrun">
+            <span>개인 프로젝트</span>
+            <strong>
+              Proofrun에서 AI 추천 비교하기 <ArrowDownRight aria-hidden="true" size={18} />
+            </strong>
+          </a>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -319,15 +382,81 @@ function ProjectGroup({
                     </a>
                   )}
                   {item.id === 'conference' && <Planner />}
-                  <h3>맡은 일</h3>
+                  <h3>{item.workLabel ?? '맡은 일'}</h3>
                   <p>{item.work}</p>
-                  <h3>결과</h3>
+                  {item.id === 'proofrun' && <ProofrunDemo />}
+                  {item.readCounts && (
+                    <div className="read-check">
+                      <figure className="render-times">
+                        <figcaption>
+                          메시지 1건당 평균 렌더링 시간 <strong>약 {chatRender.reduction}% 단축</strong>
+                        </figcaption>
+                        <div>
+                          <span>개선 전</span>
+                          <i aria-hidden="true" />
+                          <b>{chatRender.before}</b>
+                        </div>
+                        <div>
+                          <span>개선 후</span>
+                          <i aria-hidden="true" style={{ width: 100 - chatRender.reduction + '%' }} />
+                          <b>{chatRender.after}</b>
+                        </div>
+                      </figure>
+                      <p className="check-note">
+                        Android 14 에뮬레이터에서 각 버전의 채팅 목록을 따로 실행했습니다. 가상 메시지 100개에
+                        텍스트 1개를 추가하는 과정을 버전별로 60회씩 반복했습니다. 입력 한 건마다 React
+                        Profiler의 actualDuration을 합산해 평균을 냈습니다. 통신과 네이티브 화면 표시 시간은
+                        제외했습니다.
+                      </p>
+                      <h3>여러 메시지의 읽음 상태를 한 번에 갱신</h3>
+                      <p>
+                        읽음 정보가 한꺼번에 도착해도 메시지마다 상태를 갱신하고 있었습니다. 한 이벤트에 담긴
+                        변경을 모아 Zustand 스토어에 한 번만 반영하도록 바꿨습니다.
+                      </p>
+                      <table>
+                        <caption>읽음 이벤트 1건당 Zustand 구독 콜백 호출 횟수</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">변경 메시지</th>
+                            <th scope="col">개선 전</th>
+                            <th scope="col">개선 후</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {item.readCounts.map(({ messages, before, after }) => (
+                            <tr key={messages}>
+                              <th scope="row">{messages}건</th>
+                              <td>{before}회</td>
+                              <td>{after}회</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      <p className="check-note">
+                        변경 전후 코드를 로컬에서 재검증했습니다. 대화방에 가상 메시지 100개를 넣고 각 조건을
+                        전후 30회씩 반복했습니다. 매번 최종 읽음 값이 일치했고 다른 대화방의 값은
+                        유지됐습니다. 측정 대상은 스토어 구독 콜백입니다.
+                      </p>
+                    </div>
+                  )}
+                  {item.operation && (
+                    <>
+                      <h3>{item.operation.title}</h3>
+                      <p>{item.operation.text}</p>
+                    </>
+                  )}
+                  <h3>{item.resultLabel ?? '결과'}</h3>
                   <p>{item.result}</p>
                   <ul className="tags">
                     {item.tags.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
+                  {item.service && (
+                    <a className="service-link" href={item.service} target="_blank" rel="noopener noreferrer">
+                      {item.title} 서비스 소개 <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </details>
               {item.links && (

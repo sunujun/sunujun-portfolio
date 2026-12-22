@@ -8,12 +8,13 @@ React Native로 iOS와 Android 앱을, React와 TypeScript로 웹 서비스를 �
 
 ## 앱 개발 실무
 
-- [DoubleUWorks](https://sunujun-portfolio.vercel.app/#project-works)에서 말풍선마다 구독하는 상태를 나눠 채팅 렌더링 시간을 20ms에서 8ms로 줄였습니다.
-- [자동 근태 관리 앱](https://sunujun-portfolio.vercel.app/#project-beacon)에서 지오펜싱과 BLE 비콘으로 사무실 출입을 판별했습니다. 약 20명의 1년간 출퇴근 기록을 대조한 결과 누락과 오탐은 0건이었습니다.
+- [DoubleUWorks](https://sunujun-portfolio.vercel.app/#project-works)에서 전자결재·근태·메일·인사와 실시간 채팅을 개발했습니다. Android 14 에뮬레이터에서 가상 메시지 100개에 텍스트 1개를 추가할 때 채팅 목록의 평균 렌더링 시간이 27.16ms에서 17.31ms로 줄었습니다. 두 버전을 60회씩 실행해 입력별 React Profiler `actualDuration` 합계를 비교했습니다.
+- [자동 근태 관리 앱](https://sunujun-portfolio.vercel.app/#project-beacon)에서 지오펜싱과 BLE 비콘으로 사무실 출입을 판별했습니다. 비콘 감지 후 로그 전송 요청을 만들다 중단되는 문제를 고쳤습니다. 지오펜스 처리에 로그인 여부와 진입·이탈을 조합한 회귀 테스트 4건을 추가했습니다.
 - [헤임달](https://sunujun-portfolio.vercel.app/#project-haimdall)에서 음성 인식과 PDF 처리를 위한 네이티브 모듈을 개발하고 두 운영체제의 빌드 6종을 관리했습니다.
 
 ## 웹 프로젝트
 
+- [Proofrun](https://github.com/sunujun/proofrun)은 코딩 에이전트의 수정 전후에 실패하거나 사라진 테스트를 찾습니다. 카드 저장 테스트의 성공과 실패에 따라 로컬 모델의 추천이 어떻게 달라지는지 비교할 수 있습니다. [평가 코드 보기](https://github.com/sunujun/proofrun/blob/main/advisor/evaluate.py)
 - [Fold](https://sunujun-portfolio.vercel.app/#project-fold)는 칸반 보드를 공유하고 회의 노트를 함께 편집할 수 있는 협업 도구입니다. [GitHub에서 협업 화면과 소스 보기](https://github.com/sunujun/fold-workspace) · [작업 1,000개로 측정한 성능 개선 기록](https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md)
 - [3D 스크롤 포트폴리오](https://sunujun-portfolio-3d.vercel.app/)에서 스크롤하면 Three.js로 만든 키보드 스위치가 분해되고 다시 조립됩니다. [3D 프로젝트 소스 보기](https://github.com/sunujun/sunujun-portfolio-3d)
 - [컨퍼런스 세션 플래너](https://sunujun-portfolio.vercel.app/#project-conference)에서 발표를 고르고 캘린더 파일을 내려받을 수 있습니다. [컨퍼런스 클론 소스와 설계 보기](https://github.com/sunujun/oliveyoung-conf-2026-clone)
