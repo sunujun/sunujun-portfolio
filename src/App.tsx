@@ -381,7 +381,9 @@ function ProjectGroup({
                   <ChevronDown className="expander" aria-hidden size={21} />
                 </summary>
                 <div className="case-detail">
-                  <p className="case-period">{item.period}</p>
+                  {item.id !== 'conference' && (
+                    <p className="case-period">{item.period ?? '개인 프로젝트'}</p>
+                  )}
                   <p>{item.summary}</p>
                   {item.preview && (
                     <a
