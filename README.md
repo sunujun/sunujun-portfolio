@@ -16,9 +16,15 @@ React Native로 iOS와 Android 앱을, React와 TypeScript로 웹 서비스를 �
 
 - [Framepick](https://sunujun-portfolio.vercel.app/#project-framepick)은 스크린샷 속 문구를 검색하고 웹페이지의 수정 전후를 비교하는 Mac용 도구입니다. 버튼과 결과 영역의 관계를 학습한 v8은 새로운 사이트 50곳에서 대표 유형 정답 수를 유지하면서(39/50) Qwen 호출을 17회에서 9회로 줄였습니다. 평균 분류 시간은 2,104.76ms에서 1,438.28ms로 31.7% 줄었습니다. 오답을 확인하고 재검토 조건을 바꾼 v8.1은 **같은 50곳을 다시 평가**해 40곳을 맞혔습니다(12회 호출, 평균 1,631.52ms). 설정 7곳 중 5곳을 여전히 놓쳐 기본 버전은 v6.2로 유지했습니다. [모델 선택 근거](https://github.com/sunujun/framepick/blob/main/docs/decisions.md) · [평가 자료와 재계산 코드](https://github.com/sunujun/framepick/tree/main/evaluation)
 - [Proofrun](https://github.com/sunujun/proofrun)은 코딩 에이전트의 수정 전후에 실패하거나 사라진 테스트를 찾습니다. 카드 저장 테스트의 성공과 실패에 따라 로컬 모델의 추천이 어떻게 달라지는지 비교할 수 있습니다. [평가 코드 보기](https://github.com/sunujun/proofrun/blob/main/advisor/evaluate.py)
-- [Fold](https://sunujun-portfolio.vercel.app/#project-fold)는 칸반 보드를 공유하고 회의 노트를 함께 편집할 수 있는 협업 도구입니다. [GitHub에서 협업 화면과 소스 보기](https://github.com/sunujun/fold-workspace) · [작업 1,000개로 측정한 성능 개선 기록](https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md)
+- [Fold](https://sunujun-portfolio.vercel.app/#project-fold)는 칸반 보드를 공유하고 회의 노트를 함께 편집할 수 있는 협업 도구입니다. [GitHub에서 협업 화면과 소스 보기](https://github.com/sunujun/fold-workspace) · [검색·동기화·모바일 성능 검증](https://github.com/sunujun/fold-workspace/blob/main/docs/mobile-and-sync.md)
 - [3D 스크롤 포트폴리오](https://sunujun-portfolio-3d.vercel.app/)에서 스크롤하면 Three.js로 만든 키보드 스위치가 분해되고 다시 조립됩니다. [3D 프로젝트 소스 보기](https://github.com/sunujun/sunujun-portfolio-3d)
 - [컨퍼런스 세션 플래너](https://sunujun-portfolio.vercel.app/#project-conference)에서 발표를 고르고 캘린더 파일을 내려받을 수 있습니다. [컨퍼런스 클론 소스와 설계 보기](https://github.com/sunujun/oliveyoung-conf-2026-clone)
+
+## Fold에서 두 코딩 에이전트와 작업한 과정
+
+[Fold 개발 사례](https://sunujun-portfolio.vercel.app/#project-fold)에서 Orca로 검색과 목록 작업을 두 Codex 에이전트에 나눠 맡기고, 직접 수정한 동기화 코드와 함께 Proofrun으로 검증한 과정을 소개합니다. 조회 응답을 420ms 늦춘 상태에서 작업을 여섯 번 바꿨을 때 상대 화면이 마지막 제목을 받는지 확인했습니다.
+
+Fold의 모바일 첫 화면은 화면 폭에 맞춘 배경을 미리 불러오도록 바꿨습니다. 로컬 Chromium에서 4Mbps로 제한하고 각 버전을 7회씩 실행한 결과 LCP 중앙값은 1,192ms에서 316ms로 줄고 FCP는 272ms에서 280ms로 늘었습니다. [테스트 조건과 실행별 측정값](https://github.com/sunujun/fold-workspace/blob/main/docs/mobile-and-sync.md)에서 실제 휴대폰에서 확인한 스크롤과 한글 검색 결과도 볼 수 있습니다.
 
 ## 포트폴리오 구현
 

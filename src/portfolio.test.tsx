@@ -105,7 +105,7 @@ it('keeps detection, dispatch and attendance reconciliation separate', () => {
   expect(beacon).toContain('모의 환경')
   expect(beacon).toContain('최종 근태 기록')
   expect(beacon).not.toMatch(/누락과 오탐은 각각 0건|감지 누락 0건/)
-  expect(html).not.toMatch(/20ms|렌더링 시간 60%|시간을 60%/)
+  expect(html).not.toMatch(/(?<![0-9.])20ms|렌더링 시간 60%|시간을 60%/)
 })
 
 it('links to GitHub and Velog in both the hero and contact section', () => {
@@ -187,7 +187,9 @@ it('links the Fold report and source without implying a live demo, even before h
   expect(content).toContain('src="/fold-board.jpg"')
   expect(content).toContain('loading="lazy"')
   expect(visible).toContain('성능 개선 기록')
-  expect(visible).toContain('href="https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md"')
+  expect(visible).toContain(
+    'href="https://github.com/sunujun/fold-workspace/blob/main/docs/mobile-and-sync.md"',
+  )
   expect(visible).toContain('href="https://github.com/sunujun/fold-workspace"')
   expect(visible).not.toMatch(/데모|localhost|127\.0\.0\.1/)
   expect(visible.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(2)
@@ -257,4 +259,38 @@ it('connects the AI workflow to recorded Framepick trials and their public evide
   expect(visible).toContain('href="https://github.com/sunujun/framepick"')
   expect(visible.match(/target="_blank" rel="noopener noreferrer"/g)).toHaveLength(2)
   expect(visible).not.toMatch(/localhost|127\.0\.0\.1/)
+})
+
+it('separates the personal Fold workflow from job experience and qualifies the measurements', () => {
+  const html = renderToString(<App />)
+  const workflow = html.split('id="project-agents"')[1].split('id="web"')[0]
+  expect(workflow).toContain('href="#project-fold"')
+  expect(workflow).toContain('Orca')
+  expect(companies.flatMap((c) => c.projects)).not.toContain('fold')
+  const fold = html.split('<details id="project-fold"')[1].split('</details>')[0]
+  for (const term of [
+    'Orca',
+    'Codex',
+    'Proofrun',
+    '개인 프로젝트',
+    '161개',
+    'Chromium',
+    'WebKit',
+    '4Mbps',
+    '7회 중앙값',
+    '1,192ms',
+    '316ms',
+    '73.5%',
+    '50ms',
+    '30ms',
+    '11회 중앙값',
+    '420ms',
+    '6회에서 2회',
+    'Android Chrome',
+    '스와이프 3회',
+  ])
+    expect(fold).toContain(term)
+  expect(fold).not.toContain('137개')
+  expect(fold).toContain('<table')
+  expect(fold).not.toMatch(/localhost|127\.0\.0\.1|192\.168\./)
 })

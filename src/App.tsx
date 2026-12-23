@@ -30,6 +30,7 @@ import {
 } from './profile'
 import { FramepickDemo } from './FramepickDemo'
 import { ProofrunDemo } from './ProofrunDemo'
+import { FoldResults } from './FoldResults'
 import { ProjectIcon } from './ProjectIcon'
 
 const navigation = [
@@ -327,6 +328,12 @@ function AiWorkflow() {
               Proofrun에서 AI 추천 비교하기 <ArrowDownRight aria-hidden="true" size={18} />
             </strong>
           </a>
+          <a className="proofrun-jump" href="#project-fold">
+            <span>개인 프로젝트</span>
+            <strong>
+              Fold에서 Orca와 Proofrun으로 병렬 개발 검증하기 <ArrowDownRight aria-hidden="true" size={18} />
+            </strong>
+          </a>
         </div>
       </div>
     </section>
@@ -453,6 +460,7 @@ function ProjectGroup({
                       <p>{item.operation.text}</p>
                     </>
                   )}
+                  {item.id === 'fold' && <FoldResults />}
                   <h3>{item.resultLabel ?? '결과'}</h3>
                   <p>{item.result}</p>
                   <ul className="tags">
