@@ -29,7 +29,7 @@ import {
   type Project,
 } from './profile'
 import { FramepickDemo } from './FramepickDemo'
-import { ProofrunDemo } from './ProofrunDemo'
+import { ProofrunComparison, ProofrunDemo } from './ProofrunDemo'
 import { FoldResults } from './FoldResults'
 import { ProjectIcon } from './ProjectIcon'
 
@@ -316,22 +316,24 @@ function AiWorkflow() {
             <Check size={19} strokeWidth={2.5} aria-hidden="true" />
             {aiProject.result}
           </p>
-          <a className="proofrun-jump" href="#project-framepick">
-            <span>개인 프로젝트</span>
-            <strong>
-              Framepick의 Qwen 재검토 실험 보기 <ArrowDownRight aria-hidden="true" size={18} />
-            </strong>
-          </a>
           <a className="proofrun-jump" href="#project-proofrun">
             <span>개인 프로젝트</span>
             <strong>
-              Proofrun에서 AI 추천 비교하기 <ArrowDownRight aria-hidden="true" size={18} />
+              Proofrun에서 Fold 검사 결과와 Qwen3 추천 비교하기{' '}
+              <ArrowDownRight aria-hidden="true" size={18} />
             </strong>
           </a>
           <a className="proofrun-jump" href="#project-fold">
             <span>개인 프로젝트</span>
             <strong>
-              Fold에서 Orca와 Proofrun으로 병렬 개발 검증하기 <ArrowDownRight aria-hidden="true" size={18} />
+              Fold에서 Orca로 두 Codex 에이전트에 작업을 나눈 과정{' '}
+              <ArrowDownRight aria-hidden="true" size={18} />
+            </strong>
+          </a>
+          <a className="proofrun-jump" href="#project-framepick">
+            <span>개인 프로젝트</span>
+            <strong>
+              Framepick의 Qwen 재검토 실험 보기 <ArrowDownRight aria-hidden="true" size={18} />
             </strong>
           </a>
         </div>
@@ -465,6 +467,7 @@ function ProjectGroup({
                   {item.id === 'fold' && <FoldResults />}
                   <h3>{item.resultLabel ?? '결과'}</h3>
                   <p>{item.result}</p>
+                  {item.id === 'proofrun' && <ProofrunComparison />}
                   <ul className="tags">
                     {item.tags.map((t) => (
                       <li key={t}>{t}</li>

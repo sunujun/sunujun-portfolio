@@ -15,10 +15,20 @@ React Native로 iOS와 Android 앱을, React와 TypeScript로 웹 서비스를 �
 ## 웹 프로젝트
 
 - [Framepick](https://sunujun-portfolio.vercel.app/#project-framepick)은 스크린샷 속 문구를 검색하고 웹페이지의 수정 전후를 비교하는 Mac용 도구입니다. 버튼과 결과 영역의 관계를 학습한 v8은 새로운 사이트 50곳에서 대표 유형 정답 수를 유지하면서(39/50) Qwen 호출을 17회에서 9회로 줄였습니다. 평균 분류 시간은 2,104.76ms에서 1,438.28ms로 31.7% 줄었습니다. 오답을 확인하고 재검토 조건을 바꾼 v8.1은 **같은 50곳을 다시 평가**해 40곳을 맞혔습니다(12회 호출, 평균 1,631.52ms). 설정 7곳 중 5곳을 여전히 놓쳐 기본 버전은 v6.2로 유지했습니다. [모델 선택 근거](https://github.com/sunujun/framepick/blob/main/docs/decisions.md) · [평가 자료와 재계산 코드](https://github.com/sunujun/framepick/tree/main/evaluation)
-- [Proofrun](https://github.com/sunujun/proofrun)은 코딩 에이전트의 수정 전후에 실패하거나 사라진 테스트를 찾습니다. 카드 저장 테스트의 성공과 실패에 따라 로컬 모델의 추천이 어떻게 달라지는지 비교할 수 있습니다. [평가 코드 보기](https://github.com/sunujun/proofrun/blob/main/advisor/evaluate.py)
+- [Proofrun](https://github.com/sunujun/proofrun)은 코딩 에이전트의 수정 전후에 실패하거나 사라진 테스트를 찾습니다. [Fold의 수정 전후와 통합 검사](https://sunujun-portfolio.vercel.app/#project-proofrun)를 선택해 그때의 Qwen3 추천을 확인할 수 있습니다.
 - [Fold](https://sunujun-portfolio.vercel.app/#project-fold)는 칸반 보드를 공유하고 회의 노트를 함께 편집할 수 있는 협업 도구입니다. [GitHub에서 협업 화면과 소스 보기](https://github.com/sunujun/fold-workspace) · [검색·동기화·모바일 성능 검증](https://github.com/sunujun/fold-workspace/blob/main/docs/mobile-and-sync.md)
 - [3D 스크롤 포트폴리오](https://sunujun-portfolio-3d.vercel.app/)에서 스크롤하면 Three.js로 만든 키보드 스위치가 분해되고 다시 조립됩니다. [3D 프로젝트 소스 보기](https://github.com/sunujun/sunujun-portfolio-3d)
 - [컨퍼런스 세션 플래너](https://sunujun-portfolio.vercel.app/#project-conference)에서 발표를 고르고 캘린더 파일을 내려받을 수 있습니다. [컨퍼런스 클론 소스와 설계 보기](https://github.com/sunujun/oliveyoung-conf-2026-clone)
+
+## Proofrun으로 에이전트 작업과 AI 추천 검증하기
+
+[Proofrun](https://github.com/sunujun/proofrun)의 Flow에 Orca 워크트리를 연결해 파일 중복과 검사 결과를 추적했습니다. Fold의 검색·목록·동기화 변경을 임시로 합쳤을 때 155개가 통과했습니다. 그 뒤 별도 복제본에서 창 활성화와 네트워크 복구가 겹치는 테스트를 추가했습니다. 동기화 수정 전에는 142개 중 5개가 실패했고, 수정 후에는 142개 모두 통과했습니다. 검색과 목록까지 합친 결과는 156개 통과였습니다.
+
+포트폴리오에서 단계를 선택하면 Lab에 저장한 Qwen3 추천과 해당 실행의 분류 시간이 표시됩니다. 브라우저에서 모델을 호출하지 않습니다. 검사 판정은 Python이 담당합니다. [Fold 재현 방법](https://github.com/sunujun/proofrun/blob/main/docs/fold-workflow.md) · [실행별 권고와 시간](https://github.com/sunujun/proofrun/blob/main/docs/measurements/fold-recommendations.csv)
+
+별도로 합성 예제 100건 중 12건을 살펴보고 Qwen3에 전달하는 입력을 바꿨습니다. Python에서 경고 기준과 우선순위를 먼저 계산하자 나머지 88건에서 기대한 조치와 일치한 추천이 23건에서 88건으로 늘었습니다. 합성 예제의 기준을 따르는지 비교한 실험입니다. [변경 전후 예측 100건](https://github.com/sunujun/proofrun/blob/main/docs/measurements/synthetic-priority.csv)
+
+[Proofrun 공개 버전](https://github.com/sunujun/proofrun/commit/c12f842ee841b51162a84e874fa664455da39ef1) 자체도 Python 테스트 285개와 브라우저 검사 16개, Lab·Orca 전용 화면 검사로 검증했습니다. 실제 사용 중 파일 이름을 바꾸면 원래 경로의 중복 작업을 놓치는 문제와, 검증 도중 코드가 달라져도 승인 대기로 표시되던 문제를 수정했습니다.
 
 ## Fold에서 두 코딩 에이전트와 작업한 과정
 
