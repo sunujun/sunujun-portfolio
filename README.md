@@ -14,11 +14,33 @@ React Native로 iOS와 Android 앱을, React와 TypeScript로 웹 서비스를 �
 
 ## 웹 프로젝트
 
-- [Framepick](https://sunujun-portfolio.vercel.app/#project-framepick)은 스크린샷 속 문구를 검색하고 웹페이지의 수정 전후를 비교하는 Mac용 도구입니다. 버튼과 결과 영역의 관계를 학습한 v8은 새로운 사이트 50곳에서 대표 유형 정답 수를 유지하면서(39/50) Qwen 호출을 17회에서 9회로 줄였습니다. 평균 분류 시간은 2,104.76ms에서 1,438.28ms로 31.7% 줄었습니다. 오답을 확인하고 재검토 조건을 바꾼 v8.1은 **같은 50곳을 다시 평가**해 40곳을 맞혔습니다(12회 호출, 평균 1,631.52ms). 설정 7곳 중 5곳을 여전히 놓쳐 기본 버전은 v6.2로 유지했습니다. [모델 선택 근거](https://github.com/sunujun/framepick/blob/main/docs/decisions.md) · [평가 자료와 재계산 코드](https://github.com/sunujun/framepick/tree/main/evaluation)
+- [Framepick](https://sunujun-portfolio.vercel.app/#project-framepick)은 개발할 때 모아 둔 스크린샷을 검색하고 웹페이지의 수정 전후를 비교하는 Mac용 도구입니다. 8B가 필요한 화면만 모아서 재검토해 최대 메모리를 39.6% 줄였습니다. [세 방식의 측정값 보기](public/framepick-benchmark.csv)
 - [Proofrun](https://github.com/sunujun/proofrun)은 코딩 에이전트의 수정 전후에 실패하거나 사라진 테스트를 찾습니다. [Fold의 수정 전후와 통합 검사](https://sunujun-portfolio.vercel.app/#project-proofrun)를 선택해 그때의 Qwen3 추천을 확인할 수 있습니다.
 - [Fold](https://sunujun-portfolio.vercel.app/#project-fold)는 칸반 보드를 공유하고 회의 노트를 함께 편집할 수 있는 협업 도구입니다. [GitHub에서 협업 화면과 소스 보기](https://github.com/sunujun/fold-workspace) · [검색·동기화·모바일 성능 검증](https://github.com/sunujun/fold-workspace/blob/main/docs/mobile-and-sync.md)
 - [3D 스크롤 포트폴리오](https://sunujun-portfolio-3d.vercel.app/)에서 스크롤하면 Three.js로 만든 키보드 스위치가 분해되고 다시 조립됩니다. [3D 프로젝트 소스 보기](https://github.com/sunujun/sunujun-portfolio-3d)
 - [컨퍼런스 세션 플래너](https://sunujun-portfolio.vercel.app/#project-conference)에서 발표를 고르고 캘린더 파일을 내려받을 수 있습니다. [컨퍼런스 클론 소스와 설계 보기](https://github.com/sunujun/oliveyoung-conf-2026-clone)
+
+## Framepick에서 8B 모델을 한 번만 불러오는 방법
+
+[Framepick](https://sunujun-portfolio.vercel.app/#project-framepick)은 개발할 때 모아 둔 스크린샷을 문구나 화면 유형으로 찾고 웹페이지의 수정 전후를 비교하는 Mac용 도구입니다. 스크린샷의 대표 유형을 Qwen3-VL 4B로 분류하고, 유형 이름의 첫 토큰에 매긴 점수가 0.999 미만이거나 점수를 읽지 못했을 때만 8B가 같은 화면을 다시 읽습니다.
+
+새 웹사이트 50곳에서 8B가 필요했던 화면은 15장이었습니다. 나머지 35장을 처리할 때도 8B가 메모리에 남아 있어, 두 모델을 불러오고 종료하는 순서를 바꿔 봤습니다. 같은 이미지와 질문을 같은 순서로 각 방식에서 한 번씩 실행하고 MLflow에 기록했습니다.
+
+| 모델 실행 방식 | 최종 정답 | 8B 시작 | 최대 물리 메모리 | 초기 준비 포함 50장 처리 |
+| --- | ---: | ---: | ---: | ---: |
+| 두 모델을 함께 준비 | 44/50 | 1회 | 11.37GiB | 170.98초 |
+| 필요할 때마다 모델 교체 | 44/50 | 15회 | 6.85GiB | 227.22초 |
+| 4B로 모두 분류한 뒤 모아서 재검토 | 44/50 | 1회 | 6.87GiB | 166.30초 |
+
+세 방식에서 화면별 최종 판정까지 같았습니다. 4B가 42장을 맞혔고, 8B가 오답 4장을 바로잡으면서 정답 2장을 오답으로 바꿨습니다. 재검토할 화면을 모으면 두 모델을 함께 준비했을 때보다 **최대 메모리가 39.6% 줄었습니다**. 대신 재검토 대상 15장은 4B 판정 후 다른 화면을 처리하는 동안 평균 76.44초 기다렸습니다. 여러 장을 한꺼번에 정리할 때는 이 방식을 쓰고, 한 장의 답이 바로 필요할 때는 그 자리에서 모델을 교체합니다.
+
+Apple M2 Pro 32GiB에서 약 25ms마다 실행 중인 모델 서버의 물리 메모리 점유량을 합산해 최댓값을 구했습니다. 전체 처리 시간에는 모델 시작과 종료가 포함됩니다. 사이트별로 한 장씩 선별했고, 추론 전에 두 에이전트가 독립적으로 정한 기준 유형을 사용했습니다. 별도의 사람 검수는 거치지 않았습니다. 한 차례의 로컬 측정이므로 작은 속도 차이는 반복 실행 시 달라질 수 있습니다.
+
+[로컬 측정 기록 CSV](public/framepick-benchmark.csv) · [비교 화면 열기](https://sunujun-portfolio.vercel.app/#project-framepick)
+
+CSV의 `cascade`, `lazy`, `queued`는 표의 순서대로 동시 로드, 즉시 교체, 일괄 교체입니다. 세 방식에서 `sample` 번호가 같으면 같은 화면입니다. 방식별로 `correct`를 합산하고, `peak_mib`의 최댓값을 1,024로 나누면 GiB 단위로 비교할 수 있습니다. `prepare_ms`와 `batch_wall_ms`는 각 방식의 첫 행에만 기록한 초기 준비 시간과 전체 소요 시간입니다. `wait_ms`는 재검토를 기다린 시간으로, 전체 시간에 다시 더하지 않습니다. 원본 이미지와 사이트 주소는 제외했습니다.
+
+이번 실행 방식 비교는 로컬 개발 버전으로 진행했습니다. [공개 소스](https://github.com/sunujun/framepick)와 [기존 개발 기록](https://github.com/sunujun/framepick/blob/main/docs/decisions.md)에는 Playwright로 수집한 조작 정보와 SigLIP을 사용한 이전 실험이 담겨 있습니다. [공개 버전의 v6.2·v8·v8.1 평가](https://github.com/sunujun/framepick/tree/main/evaluation)는 대상 사이트와 분류 방식이 달라 위 표와 직접 비교할 수 없습니다.
 
 ## Proofrun으로 에이전트 작업과 AI 추천 검증하기
 

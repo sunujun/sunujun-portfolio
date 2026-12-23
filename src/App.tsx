@@ -28,7 +28,7 @@ import {
   aiProject,
   type Project,
 } from './profile'
-import { FramepickDemo } from './FramepickDemo'
+import { FramepickDemo, FramepickHistory } from './FramepickDemo'
 import { ProofrunComparison, ProofrunDemo } from './ProofrunDemo'
 import { FoldResults } from './FoldResults'
 import { ProjectIcon } from './ProjectIcon'
@@ -316,6 +316,13 @@ function AiWorkflow() {
             <Check size={19} strokeWidth={2.5} aria-hidden="true" />
             {aiProject.result}
           </p>
+          <a className="proofrun-jump" href="#project-framepick">
+            <span>개인 프로젝트</span>
+            <strong>
+              Framepick에서 Qwen 모델 교체로 최대 메모리 39.6% 절감{' '}
+              <ArrowDownRight aria-hidden="true" size={18} />
+            </strong>
+          </a>
           <a className="proofrun-jump" href="#project-proofrun">
             <span>개인 프로젝트</span>
             <strong>
@@ -328,12 +335,6 @@ function AiWorkflow() {
             <strong>
               Fold에서 Orca로 두 Codex 에이전트에 작업을 나눈 과정{' '}
               <ArrowDownRight aria-hidden="true" size={18} />
-            </strong>
-          </a>
-          <a className="proofrun-jump" href="#project-framepick">
-            <span>개인 프로젝트</span>
-            <strong>
-              Framepick의 Qwen 재검토 실험 보기 <ArrowDownRight aria-hidden="true" size={18} />
             </strong>
           </a>
         </div>
@@ -384,7 +385,11 @@ function ProjectGroup({
                 </summary>
                 <div className="case-detail">
                   {item.id !== 'conference' && (
-                    <p className="case-period">{item.period ?? '개인 프로젝트'}</p>
+                    <p className="case-period">
+                      {item.id === 'framepick'
+                        ? '개인 프로젝트 · 로컬 실험'
+                        : (item.period ?? '개인 프로젝트')}
+                    </p>
                   )}
                   <p>{item.summary}</p>
                   {item.preview && (
@@ -467,6 +472,7 @@ function ProjectGroup({
                   {item.id === 'fold' && <FoldResults />}
                   <h3>{item.resultLabel ?? '결과'}</h3>
                   <p>{item.result}</p>
+                  {item.id === 'framepick' && <FramepickHistory />}
                   {item.id === 'proofrun' && <ProofrunComparison />}
                   <ul className="tags">
                     {item.tags.map((t) => (
@@ -489,9 +495,12 @@ function ProjectGroup({
                     href={item.links.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={item.title + ' GitHub 소스'}
+                    aria-label={
+                      item.title + (item.id === 'framepick' ? ' 공개 버전 GitHub 소스' : ' GitHub 소스')
+                    }
                   >
-                    <Github size={16} aria-hidden="true" /> GitHub 소스
+                    <Github size={16} aria-hidden="true" />{' '}
+                    {item.id === 'framepick' ? '공개 버전 GitHub 소스' : 'GitHub 소스'}
                   </a>
                 </div>
               )}
