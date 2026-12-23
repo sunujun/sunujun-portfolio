@@ -318,7 +318,7 @@ function AiWorkflow() {
           <a className="proofrun-jump" href="#project-framepick">
             <span>개인 프로젝트</span>
             <strong>
-              Framepick의 화면 분석 실험 보기 <ArrowDownRight aria-hidden="true" size={18} />
+              Framepick의 Qwen 재검토 실험 보기 <ArrowDownRight aria-hidden="true" size={18} />
             </strong>
           </a>
           <a className="proofrun-jump" href="#project-proofrun">

@@ -237,14 +237,19 @@ it('connects the AI workflow to recorded Framepick trials and their public evide
   expect(workflow).toContain('href="#project-framepick"')
   expect(companies.flatMap((company) => company.projects)).not.toContain('framepick')
   for (const t of [
-    '같은 50곳',
-    '설정으로 잘못 분류한 화면',
-    'v6.1',
-    'v6.2',
-    '11건 중 7건',
-    '자동 적용을 보류한 이유',
+    '31.7% 단축',
+    '817개 도메인',
+    '5겹 교차 검증',
     'Playwright',
     'SigLIP',
+    'v6.2 평균 분류 시간 2104.76밀리초, Qwen 호출 17회, 대표 유형 50곳 중 39곳 정답',
+    'v8 평균 분류 시간 1438.28밀리초, Qwen 호출 9회, 대표 유형 50곳 중 39곳 정답',
+    'v8.1 평균 분류 시간 1631.52밀리초, Qwen 호출 12회, 대표 유형 50곳 중 40곳 정답',
+    '같은 50곳 재검증',
+    '화면 수집과 Lighthouse 검사를 제외',
+    '실제 설정 7곳 중 2곳만 검토 후보로',
+    'v6.2를 기본으로',
+    'href="https://github.com/sunujun/framepick/tree/main/evaluation"',
   ])
     expect(content).toContain(t)
   expect(content.match(/aria-pressed="true"/g)).toHaveLength(1)
